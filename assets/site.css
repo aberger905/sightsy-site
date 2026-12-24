@@ -1,21 +1,24 @@
 /* Sightsy website. Colours match apps/mobile/src/theme.ts (7:1 text contrast). */
 :root {
   --bg: #f6f3eb;
-  --card: #e6ebdf;
   --text: #1d332a;
   --muted: #3e4f45;
   --accent: #254b3b;
-  --on-accent: #ffffff;
+  --dot: #254b3b;
+  --field: #254b3b;
+  --on-field: #ffffff;
+  --signal: #d9eb92;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --wide: 68rem;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #121b19;
-    --card: #20302a;
     --text: #f4f0e6;
     --muted: #bfcabf;
     --accent: #d9eb92;
-    --on-accent: #17221b;
+    --dot: #d9eb92;
   }
 }
 * {
@@ -29,7 +32,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font:
-    17px/1.6 -apple-system,
+    1.0625rem/1.6 -apple-system,
     BlinkMacSystemFont,
     'Segoe UI',
     Roboto,
@@ -37,93 +40,281 @@ body {
     Arial,
     sans-serif;
 }
-main,
-header,
-footer {
-  max-width: 42rem;
-  margin: 0 auto;
-  padding: 0 1.25rem;
-}
-header {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding-top: 1.5rem;
-}
-header a {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: var(--text);
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 1.2rem;
-}
-header img {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-}
 h1,
-h2 {
+h2,
+h3 {
   font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-  line-height: 1.2;
-}
-h1 {
-  font-size: clamp(2rem, 6vw, 3rem);
-  margin: 2.5rem 0 0.75rem;
-}
-h2 {
-  font-size: 1.35rem;
-  margin: 2rem 0 0.5rem;
-}
-p,
-li {
-  color: var(--text);
-}
-.lede {
-  font-size: 1.2rem;
-  color: var(--muted);
-}
-.card {
-  background: var(--card);
-  border-radius: 16px;
-  padding: 1.25rem 1.5rem;
-  margin: 1.5rem 0;
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
 }
 a {
   color: var(--accent);
   text-underline-offset: 0.15em;
 }
-.button {
-  display: inline-block;
-  background: var(--accent);
-  color: var(--on-accent);
-  padding: 0.75rem 1.25rem;
-  border-radius: 999px;
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.field :focus-visible {
+  outline-color: var(--signal);
+}
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  background: var(--signal);
+  color: #17221b;
+}
+
+/* The green field: site name on every page, plus the opening on the home page. */
+.field {
+  background: var(--field);
+  color: var(--on-field);
+}
+.field a {
+  color: var(--on-field);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  max-width: calc(var(--wide) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 1rem var(--gutter);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.2rem;
   font-weight: 700;
   text-decoration: none;
+}
+.brand img {
+  width: 40px;
+  height: 40px;
+}
+.bar nav {
+  display: flex;
+  gap: 1.5rem;
+}
+.bar nav a {
+  padding: 0.6rem 0;
+}
+.field + main > .field {
+  /* Overlaps the header so no hairline shows between them. */
+  margin-top: -1px;
+}
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  max-width: calc(var(--wide) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.opening-words {
+  padding: clamp(2.5rem, 9vw, 7rem) 0;
+}
+.opening h1 {
+  margin: 0;
+  max-width: 9ch;
+  font-size: clamp(3rem, 9vw, 6.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+.opening p {
+  max-width: 34ch;
+  margin: 1.75rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.opening .when {
+  color: var(--signal);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.route {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 24rem;
+}
+
+/* The first tour: the same dotted route, now running down through its stops. */
+.section {
+  max-width: calc(var(--wide) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 5.5rem) var(--gutter) 0;
+}
+.section h2 {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+.section > p {
+  max-width: 58ch;
+  margin: 1.25rem 0 0;
+}
+.stops {
+  position: relative;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: stop;
+}
+.stops li {
+  position: relative;
+  padding: 0 0 2.75rem 4.5rem;
+  counter-increment: stop;
+}
+.stops li::before {
+  content: counter(stop);
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50% 50% 50% 0;
+  background: var(--field);
+  color: var(--signal);
+  font-weight: 700;
+  line-height: 2.75rem;
+  text-align: center;
+}
+.stops li::after {
+  content: '';
+  position: absolute;
+  top: 3.25rem;
+  bottom: 0;
+  left: 1.125rem;
+  width: 0.5rem;
+  background: radial-gradient(circle, var(--dot) 0 0.2rem, transparent 0.23rem) center top / 0.5rem
+    1rem repeat-y;
+}
+.stops li:last-child {
+  padding-bottom: 0;
+}
+.stops li:last-child::after {
+  display: none;
+}
+.stops h3 {
+  margin: 0;
+  padding-top: 0.45rem;
+  font-size: 1.5rem;
+}
+.stops p {
+  max-width: 52ch;
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+}
+
+/* What the app does, as plain question-and-answer pairs. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 2rem clamp(2rem, 6vw, 5rem);
+  margin: 2.25rem 0 0;
+}
+.facts dt {
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+.facts dd {
+  max-width: 46ch;
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+.promise {
+  margin-top: clamp(3.5rem, 8vw, 6rem);
+}
+.promise .section {
+  padding-bottom: clamp(3rem, 7vw, 5.5rem);
+}
+
+/* Reading pages: privacy, support, not found. */
+.reading {
+  max-width: calc(42rem + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) var(--gutter) 0;
+}
+.reading h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.25rem, 6vw, 3.25rem);
+}
+.reading h2 {
+  margin: 2.25rem 0 0.5rem;
+  font-size: 1.5rem;
+}
+.lede {
+  color: var(--muted);
+  font-size: 1.2rem;
 }
 .meta {
   color: var(--muted);
   font-size: 0.95rem;
 }
 footer {
-  margin-top: 3rem;
-  padding-bottom: 2rem;
-  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  max-width: calc(var(--wide) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 2.5rem var(--gutter);
   font-size: 0.95rem;
 }
 footer a {
-  margin-right: 1rem;
+  padding: 0.35rem 0;
 }
-:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
+
+@media (max-width: 44rem) {
+  .opening {
+    grid-template-columns: 1fr;
+  }
+  .opening-words {
+    padding-bottom: 0;
+  }
+  .route {
+    height: 19rem;
+    margin-top: 1.5rem;
+    min-height: 0;
+  }
+  .stops li {
+    padding-left: 3.9rem;
+  }
 }
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-    animation: none !important;
+
+/* One moment on load: the route is walked, then the pin sounds. */
+@media (prefers-reduced-motion: no-preference) {
+  .walked {
+    stroke-dasharray: 1;
+    animation: walk 2.4s ease-in-out both;
+  }
+  .sound {
+    animation: sound 0.5s ease-out 2.2s both;
+  }
+  .sound + .sound {
+    animation-delay: 2.45s;
+  }
+}
+@keyframes walk {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sound {
+  from {
+    opacity: 0;
   }
 }

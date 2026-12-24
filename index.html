@@ -6,48 +6,152 @@
     <title>Sightsy: walking tours that find you</title>
     <meta
       name="description"
-      content="Self-guided walking tours with narration that plays as you reach each stop, even with your phone in your pocket."
+      content="Self-guided walking tours. Each stop's story plays as you reach it, even with your phone in your pocket."
     />
+    <link rel="canonical" href="https://sightsyapp.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sightsy" />
+    <meta property="og:title" content="Sightsy: walking tours that find you" />
+    <meta
+      property="og:description"
+      content="Self-guided walking tours. Each stop's story plays as you reach it, even with your phone in your pocket."
+    />
+    <meta property="og:url" content="https://sightsyapp.com/" />
+    <meta property="og:image" content="https://sightsyapp.com/assets/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Sightsy. A dotted walking route ends at a map pin that is sounding."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#254b3b" />
     <link rel="icon" href="/assets/icon.png" />
+    <link rel="apple-touch-icon" href="/assets/icon.png" />
     <link rel="stylesheet" href="/assets/site.css" />
   </head>
   <body>
-    <header>
-      <a href="/"><img src="/assets/icon.png" alt="" />Sightsy</a>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="field">
+      <div class="bar">
+        <a class="brand" href="/"><img src="/assets/icon.png" alt="" />Sightsy</a>
+        <nav aria-label="Main">
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy</a>
+        </nav>
+      </div>
     </header>
-    <main>
-      <h1>Walking tours that find you.</h1>
-      <p class="lede">
-        Start a tour, put your phone in your pocket, and each stop's story begins as you arrive.
-      </p>
-
-      <div class="card">
-        <h2>Your first tour: Burton Chace Park, Marina del Rey</h2>
-        <p>
-          A short loop around a small waterfront park and the harbor that was built around it: how
-          the marina was made, who the park is for, and the neighborhoods along the water.
-        </p>
+    <main id="main">
+      <div class="field">
+        <div class="opening">
+          <div class="opening-words">
+            <h1>Walking tours that find you.</h1>
+            <p>
+              Start a tour, put your phone in your pocket, and each stop's story begins as you
+              arrive.
+            </p>
+            <p class="when">Coming soon to iPhone.</p>
+          </div>
+          <svg class="route" viewBox="0 0 440 640" aria-hidden="true" focusable="false">
+            <mask id="walked" maskUnits="userSpaceOnUse" x="0" y="-20" width="440" height="660">
+              <path
+                class="walked"
+                pathLength="1"
+                d="M70 -10 C 70 90, 330 80, 330 190 S 90 270, 110 380 S 250 440, 250 505"
+                fill="none"
+                stroke="#fff"
+                stroke-width="40"
+              />
+            </mask>
+            <g fill="none" stroke="#d9eb92" stroke-linecap="round">
+              <path
+                mask="url(#walked)"
+                d="M70 -10 C 70 90, 330 80, 330 190 S 90 270, 110 380 S 250 440, 250 505"
+                stroke-width="15"
+                stroke-dasharray="0 29"
+              />
+              <path class="sound" d="M322 500 A 82 82 0 0 1 322 580" stroke-width="13" />
+              <path
+                class="sound"
+                d="M346 474 A 116 116 0 0 1 346 606"
+                stroke-width="13"
+                opacity="0.6"
+              />
+            </g>
+            <path
+              fill="#d9eb92"
+              fill-rule="evenodd"
+              d="M250 630 C 234 602, 194 578, 194 546 A 56 56 0 0 1 306 546 C 306 578, 266 602, 250 630 Z M250 526 A 20 20 0 1 0 250.01 526 Z"
+            />
+          </svg>
+        </div>
       </div>
 
-      <h2>Made for walking</h2>
-      <ul>
-        <li>Narration plays when you arrive, so you can look up instead of at the screen.</li>
-        <li>Pause, replay a stop or skip ahead with large controls you can use one-handed.</li>
-        <li>See the route, the stops and how far is left.</li>
-        <li>Narration is stored on your phone and plays without a signal.</li>
-      </ul>
+      <section class="section" aria-labelledby="first-tour">
+        <h2 id="first-tour">The first walk is in Marina del Rey</h2>
+        <p>
+          Burton Chace Park is a small waterfront park beside a harbor that had to be built. The
+          tour is one loop with four stops, and it ends where it starts.
+        </p>
+        <ol class="stops">
+          <li>
+            <h3>A small park, a wide horizon</h3>
+            <p>Ten acres of public park, reaching into the marina's main channel.</p>
+          </li>
+          <li>
+            <h3>Room for everyday life</h3>
+            <p>Picnics, pergolas and the many ordinary ways people use a waterfront.</p>
+          </li>
+          <li>
+            <h3>The harbor was a project</h3>
+            <p>How a breakwater and a dedication in 1965 made a place for boats.</p>
+          </li>
+          <li>
+            <h3>A second kind of neighborhood</h3>
+            <p>The trees where the marina's waterbirds and raptors feed, nest and roost.</p>
+          </li>
+        </ol>
+      </section>
 
-      <h2>Private by design</h2>
-      <p>
-        Your location is used on your phone only, to play the right stop. No account, no ads, no
-        tracking. <a href="/privacy/">Read the privacy policy</a>.
-      </p>
+      <section class="section" aria-labelledby="on-the-walk">
+        <h2 id="on-the-walk">Look up, not at a screen</h2>
+        <dl class="facts">
+          <div>
+            <dt>Stories start by themselves</dt>
+            <dd>Your phone notices when you reach a stop and plays it, even while it is locked.</dd>
+          </div>
+          <div>
+            <dt>Go at your own pace</dt>
+            <dd>
+              Pause, play a stop again or skip ahead. The buttons are big enough for one thumb.
+            </dd>
+          </div>
+          <div>
+            <dt>No signal needed for the stories</dt>
+            <dd>Narration is stored on your phone. Only the map needs a connection.</dd>
+          </div>
+          <div>
+            <dt>Read along if you prefer</dt>
+            <dd>The words of each stop are on screen, so you can follow a tour without sound.</dd>
+          </div>
+        </dl>
+      </section>
 
-      <p class="meta">Coming soon to the App Store and Google Play.</p>
+      <div class="field promise">
+        <section class="section" aria-labelledby="private">
+          <h2 id="private">Where you walk is your business</h2>
+          <p>
+            Sightsy uses your location on your phone, during a walk, to play the right stop. It is
+            never sent to us. There is no account to make, there are no ads, and nothing tracks you.
+            <a href="/privacy/">Read the privacy policy</a>
+          </p>
+        </section>
+      </div>
     </main>
     <footer>
-      <a href="/privacy/">Privacy</a>
+      <a href="/">Home</a>
       <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
       <a href="mailto:support@sightsyapp.com">support@sightsyapp.com</a>
     </footer>
   </body>
